@@ -1,0 +1,593 @@
+﻿==============================================================
+            VIDA DE STREAMER ONLINE  -  como usar
+==============================================================
+
+Jogo 3D de navegador, multiplayer, inspirado nos simuladores de
+streamer. Cada amigo tem a própria conta, casa, canal, PC, carros
+e dinheiro, todos na mesma cidade.
+Todo o código, os modelos e as texturas foram feitos do zero
+(nenhum arquivo do jogo original foi usado).
+
+
+1) O QUE PRECISA
+----------------
+- Windows (o computador que vai hospedar)
+- Node.js versão 18 ou mais nova (recomendo a LTS): https://nodejs.org
+- Um navegador atualizado (Chrome, Edge, Opera ou Firefox) em cada
+  jogador. Os amigos NÃO precisam instalar nada, só abrir o link.
+
+
+2) COMO LIGAR O SERVIDOR
+------------------------
+1. Dê dois cliques em  INICIAR-SERVIDOR.bat
+   (na primeira vez ele instala o que precisa, leva poucos segundos)
+2. O jogo abre sozinho no navegador (http://localhost:3000)
+3. Clique em "Criar personagem", escolha nome, senha e visual.
+
+Deixe a janela preta do servidor aberta enquanto jogam.
+Para desligar, feche a janela ou aperte Ctrl+C dentro dela.
+O progresso é salvo sozinho a cada 30 segundos e ao desligar.
+A janela também mostra o endereço e a SENHA do painel do
+administrador (veja o item 9).
+
+
+3) COMO OS AMIGOS ENTRAM
+------------------------
+A janela do servidor mostra os endereços para os amigos.
+
+a) Mesma casa / mesmo Wi-Fi:
+   Os amigos abrem o endereço "Amigos (rede/VPN)", por exemplo
+   http://192.168.0.15:3000
+   Na primeira vez o Windows pergunta sobre o Firewall: clique em
+   "Permitir" (marque Redes privadas).
+
+b) Amigos em outras casas (internet), escolha UM jeito:
+   - Radmin VPN (grátis e fácil): você e os amigos instalam o
+     Radmin VPN, criam/entram na mesma rede, e os amigos usam o
+     IP do Radmin do seu PC:  http://26.xxx.xxx.xxx:3000
+   - Abrir a porta 3000 (TCP) no seu roteador e passar para os
+     amigos o seu IP público:  http://SEU-IP-PUBLICO:3000
+   - Túnel do Cloudflare (gera um link https sem mexer no roteador):
+     instale o "cloudflared" e rode:
+        cloudflared tunnel --url http://localhost:3000
+     e mande o link que ele mostrar.
+
+Se o jogo vai ficar aberto na internet, coloque uma senha no
+servidor (veja o item 4).
+
+
+4) CONFIGURAÇÕES (arquivo config.json)
+--------------------------------------
+Abra o config.json no Bloco de Notas:
+  "porta"                     -> porta do servidor (padrão 3000)
+  "nomeDoServidor"            -> nome que aparece na tela de entrada
+  "senhaDoServidor"           -> deixe "" para sem senha, ou ponha uma
+                                 senha que só os amigos saibam
+  "minutosReaisPorDiaNoJogo"  -> duração de um dia do jogo (padrão 24)
+  "dinheiroInicial"           -> dinheiro de quem começa (padrão 500)
+  "senhaAdmin"                -> senha do painel do administrador
+                                 (criada sozinha na primeira vez)
+  "adminSomenteLocal"         -> true = o painel só abre no PC do
+                                 servidor (nem celular, nem túnel)
+Reinicie o servidor depois de mudar (ou mude tudo pelo painel,
+que já salva e aplica na hora).
+
+Não existe limite de contas. Cada servidor do jogo tem até 20 pessoas
+ao mesmo tempo (veja o item 6.14).
+
+
+5) SALVAMENTO
+-------------
+O mundo fica em  data\mundo.json  (com backup automático em
+data\mundo.backup.json). As cópias de segurança criadas pelo
+painel ficam em  data\backups  (as 40 mais novas).
+Para começar uma cidade nova do zero, use o painel
+(Servidor -> Zona de perigo) ou desligue o servidor e apague a
+pasta  data.
+
+
+6) CONTROLES
+------------
+  W A S D ...... andar            Shift ..... correr
+  Espaço ....... pular            E ......... interagir
+  R ............ ação secundária  F ......... mover móvel
+  G ............ guardar móvel    Tab ....... mochila
+  (girar móveis em graus: veja o item 6.2)
+  C ............ celular          M ......... mapa
+  T ou Enter ... chat do servidor H ......... soltar o mouse
+  1 a 6 ........ mostram carteira, status, canal, dia, dicas e
+                 controles (a tela fica limpa até você pedir)
+  Esc .......... menu / fechar janelas
+  Durante a live: teclas 1, 2 e 3 respondem o chat.
+  No carro: W/S acelera e freia, A/D vira, Espaço = freio de mão,
+            E = sair do carro.
+
+  NO CELULAR (Android ou iPhone): abra o mesmo link no navegador.
+  - Joystick: encoste o dedo no lado ESQUERDO da tela e arraste.
+  - Olhar em volta: arraste o dedo no lado DIREITO da tela.
+  - Os botões de ação (usar computador, abrir porta, dormir...)
+    aparecem à direita quando você mira em algo.
+  - Ícones no topo: mochila, celular, mapa, chat, tela cheia e menu.
+  - Jogue com o celular deitado e use o botão de tela cheia.
+  - No celular os gráficos começam no modo leve automaticamente.
+  - Para forçar os controles de toque (ex.: tablet com teclado),
+    coloque ?toque=1 no fim do endereço.
+
+
+6.1) A GAMEPLAY DAS LIVES
+-------------------------
+Todos os jogos são 3D de verdade: Ferro-Velho (6.4), Golaço Turbo (6.7),
+Tiro Certo (6.13), Craque 26 (6.16), Pista Quente, Fortim e Última Saída
+(6.17). Os minijogos 2D saíram do jogo.
+Abates, gols e vitórias animam o chat e trazem seguidores; aceite
+os desafios do chat para ganhar ainda mais. Se você parar de jogar,
+o chat esfria. Os amigos que assistem (e quem estiver na sua casa
+olhando o monitor) veem a sua gameplay ao vivo.
+
+
+6.2) GIRAR OS MÓVEIS EM GRAUS
+-----------------------------
+Enquanto você coloca um item da mochila ou move um móvel (F):
+  R ou rodinha do mouse ... gira no passo escolhido
+  Shift + R ............... gira para o outro lado
+  Segurar R ............... gira sem parar
+  V ....................... muda o passo: 90° > 45° > 15° > 5° > 1°
+  B ....................... digita o ângulo exato (ex.: 30 ou 22,5)
+O ângulo aparece no centro da tela, junto com o nome do item.
+- Itens colocados em cima de uma mesa girada acompanham o ângulo
+  dela sozinhos (aparece "alinhado ao móvel").
+- Quadros, pôsteres, letreiros e luzes de parede podem ser
+  inclinados do mesmo jeito (a prateleira fica sempre reta).
+- Móveis girados na diagonal têm colisão do tamanho certo: dá para
+  andar e encostar outros móveis bem rente a eles.
+- No celular: botões ⟲ e ⟳ (segure para girar sem parar), o botão
+  do passo (ex.: 45°) e o 📐 para digitar os graus.
+O passo escolhido fica salvo para a próxima vez.
+
+
+6.3) HARDWARES NOVOS DA TECHMANIA
+--------------------------------
+- Processadores: Pentiun G5400 e i5/i7/i9 de 9ª geração (servem na
+  placa-mãe do PC inicial), i5-13400F, a plataforma nova Intex Kore
+  Ultra (soquete LGA1851, placas B860M e Z890) e mais Ryzer de AM4 e
+  AM5 (até o 9800X3D e o 9950X3D).
+- Vídeo integrado: processadores com "Vídeo integrado" (ex.: Ryzer
+  5600G/8600G, Pentiun, Kore Ultra) fazem o PC funcionar sem placa de
+  vídeo, para jogos leves.
+- Placas de vídeo: de 1050 Ti e RZ 580 (ótima para minerar) até
+  4060, 5070, RZ 9070 XT, 4080 Super, 5080 e 4090.
+- Placas-mãe Mini-ITX e o Gabinete Mini-ITX Compacto: ele só aceita
+  placa-mãe Mini-ITX e placas de vídeo de até 27 cm. Todo gabinete
+  mostra o tamanho máximo de placa de vídeo que cabe nele.
+- Gabinetes novos: Micro-ATX Vidro RGB, Airflow Mesh, Open Frame
+  (bancada aberta) e Aquário Dual Chamber.
+- Coolers: torre 120mm ARGB, torre dupla premium, water coolers
+  280mm e 420mm e um water cooling custom com reservatório.
+- Mais memórias (até 64GB por pente), fontes de 400W a 1600W e
+  discos de 1TB a 8TB, incluindo SSD NVMe Gen5 (instala mais rápido).
+- Periféricos: monitores 4K, OLED 240Hz e 49" super ultrawide,
+  teclados e mouses novos, headset sem fio com microfone, microfone
+  de lapela, microfone de rádio com braço, câmera mirrorless e luzes
+  novas (key light, luminária com braço e bastão RGB).
+- Placa de captura (perto do PC): codifica a live por hardware e
+  alivia o processador.
+- Roteador (perto do PC): deixa a internet da live mais estável e
+  acelera os downloads do Vapor.
+- Painel de atalhos XL: +30% no efeito das interações da live.
+- Acessórios: mousepad RGB (dá para apoiar teclado e mouse em cima),
+  suporte de headset, controle, caixas de som e soundbar.
+- Mineração: rigs de 4 e 8 placas e ASICs Mini e X2 Pro.
+
+
+6.4) FERRO-VELHO (O JOGO 3D)
+-----------------------------
+FPS em primeira pessoa num pátio de sucata: você contra 7 bots.
+Quem faz 15 abates primeiro vence (ou quem tiver mais em 5 minutos).
+Abra pelo Vapor ou pelo ícone na área de trabalho.
+  W A S D ...... andar            Mouse ...... mirar
+  Botão esq. ... atirar           Botão dir. . mira de precisão
+  Shift ........ correr           Espaço ..... pular
+  C ............ agachar          R .......... recarregar
+  Q ............ trocar de arma   Tab ........ placar
+  Esc .......... pausar
+  Na live: Z conversa, X conta piada, 1 a 3 respondem o chat.
+As peças do PC mudam o jogo de verdade (veja o item 6.10).
+Quem assiste à live (e quem olha o monitor na sua casa) vê a partida
+em 3D. No celular aparecem joystick e botões na tela.
+
+
+6.5) O COMPUTADOR
+-----------------
+Ele funciona como um PC de verdade: dois cliques abrem os ícones, as
+janelas arrastam, redimensionam, minimizam e maximizam, e várias
+ficam abertas ao mesmo tempo.
+O PC vem só com o sistema, o Navegador, Este Computador, a Lixeira e
+as Configurações. O resto é assim:
+- Programas: baixe no site BaixaTudo (Vapor, Estúdio Live, CriptoBolsa
+  e Serviços PC). Cada um ocupa disco e ganha ícone na área de trabalho.
+- Jogos: instale pelo Vapor. O ícone aparece depois de instalar.
+- Sites: lojas, banco, internet, StreamHub, patrocínios e mapa ficam
+  só no Navegador, sem ícone na área de trabalho. A busca do menu
+  iniciar também acha os sites. As lojas têm carrinho e "Meus pedidos":
+  um pedido com vários produtos paga um frete só.
+Levantar não fecha nada: o que estiver aberto, jogo inclusive, continua
+aberto até você voltar. Contra o bot o jogo pausa; online a partida
+continua sem você. Para fechar tudo, use Desligar no menu iniciar.
+O disco guarda o sistema (10 GB), os programas e os jogos. O PC inicial
+é o pior que funciona: Pentiun G5400, GTZ 710, 4 GB de memória, HD de
+80 GB e monitor de 17". Ele só roda Maré Mansa, Golaço Turbo e Ferro-Velho,
+e mesmo assim travando. O HD de 80 GB guarda 4 dos 12 jogos, e os 12 juntos
+somam 368 GB. HD demora para abrir os jogos, e SSD abre rápido. A loja mostra
+quantos jogos cabem em cada disco.
+O monitor da sua mesa É a tela do PC:
+- Polegadas: um 19" ocupa só uma parte da tela, um 32" ocupa tudo. Os
+  ultrawide ficam largos de verdade.
+- Resolução: quanto mais baixa, menos coisa cabe e mais feia fica a
+  imagem. O 17" e o 19" deixam tudo borrado e os jogos em pixels grandes.
+- Painel: TN é lavado, IPS tem boas cores e OLED tem preto de verdade.
+- Hertz: é o limite de FPS que você consegue enxergar nos jogos.
+Com mais de um monitor perto do PC, vale o de maior resolução.
+Ao sentar no PC, a câmera sai da sua cabeça e se aproxima do monitor de verdade
+que está na mesa: a tela do computador fica dentro dele, com a mesa e o quarto em
+volta, e ao levantar a câmera volta. Parado na frente do monitor, o quarto não é
+redesenhado, então a placa de vídeo fica livre para os jogos. No celular a tela
+continua ocupando tudo.
+
+
+6.6) A ECONOMIA
+---------------
+Ganhar dinheiro é bem mais difícil. No começo a live paga menos que as
+contas: os serviços de PC é que seguram o mês (3 pedidos novos por
+dia). Peças usadas valem pouco na revenda, e cada marca só fecha
+patrocínio de novo depois de 10 dias.
+As contas da casa chegam a cada 3 dias do jogo, e os preços são por
+conta: na Kitnet, R$ 70 de aluguel e R$ 10 de internet, mais a luz. Só
+conta o tempo online. Depois de chegar, você tem 3 dias para pagar.
+Internet: há 6 planos, de R$ 10 a R$ 100 por conta. Subir de plano tem
+taxa de R$ 20; descer é grátis.
+Jogos são pagos, e cada um pede um PC diferente. O Vapor mostra três degraus
+(Mínimo: abre no Baixo; 30 FPS e 60 FPS no Médio em 1080p), com processador,
+núcleos, placa de vídeo, memória de vídeo, memória e disco, comparados com o
+seu PC, e quantos FPS ele tira no monitor que está ligado. Na Games & Cia o
+disco sai 10% mais barato e instala rápido.
+  Maré Mansa ..... R$ 50 ... roda no PC inicial
+  Golaço Turbo ... R$ 60 ... roda no PC inicial
+  Ferro-Velho .... R$ 80 ... roda no PC inicial
+  Tropeço ........ R$ 90 ... PC de entrada, 8 GB
+  Tiro Certo ..... R$ 120 .. PC de entrada, 8 GB
+  Casco Duro ..... R$ 140 .. PC de entrada melhor, 8 GB
+  Craque 26 ...... R$ 150 .. PC de entrada melhor, 8 GB
+  Neve Solta ..... R$ 170 .. PC intermediário, 8 GB
+  Pista Quente ... R$ 180 .. PC intermediário, 8 GB
+  Fortim ......... R$ 200 .. processador forte (8 núcleos), 16 GB
+  Última Saída ... R$ 250 .. placa de vídeo forte, 16 GB
+  Órbita Zero .... R$ 280 .. o mais pesado: placa forte, 9 GB de vídeo, 16 GB
+Tecnologias da placa, em Gráficos dentro do menu de cada jogo. Cada geração
+amplia a imagem com mais nitidez e as mais novas criam quadros:
+  DLSZ 2: RTZ 2000 e 3000 (sem geração de quadros)
+  DLSZ 3: RTZ 4000 (quadros ×2)
+  DLSZ 4: RTZ 5000 (quadros até ×4)
+  DLSZ 5: RTZ 6000 e Titã (quadros até ×6)
+  FSZ 1: placas antigas e vídeo integrado
+  FSZ 2: GTZ 1000 em diante e RZ 500 em diante
+  FSZ 3: todas as RTZ, as Arko e as RZ 6000/7000 (quadros ×2)
+  FSZ 4: RZ 9000 (quadros até ×3)
+Vale a versão mais nova que a placa e o jogo têm em comum: numa RTZ 3070, o
+Neve Solta (que vai até DLSZ 4) roda DLSZ 2, e a geração ×2 vem do FSZ 3. O
+DLSZ 5 só existe no Órbita Zero.
+Achou difícil ou fácil demais? Ajuste no painel do administrador:
+Economia e preços -> multiplicadores (doações, anúncios, serviços...).
+
+
+6.7) GOLAÇO TURBO (FUTEBOL DE CARROS EM 3D)
+-------------------------------------------
+X1 com uma bola gigante, num estádio de bairro à noite. A partida tem
+3 minutos e, se empatar, vale o gol de ouro.
+- Contra o bot: escolha Fácil, Normal ou Difícil no menu do jogo.
+- X1 online: no menu, clique em "Escolher adversário" e desafie quem
+  estiver online, em qualquer servidor. A pessoa recebe um aviso e precisa estar no PC
+  para aceitar. Online não dá para pausar, e quem sair perde por W.O.
+  W / S ........ acelerar e frear   A / D ...... virar
+  Espaço ....... pular (no ar, de novo = cambalhota)
+  Shift ou clique esquerdo ... turbo (pegue mais nos pontos do campo)
+  C ............ derrapar           R .......... câmera na bola ou no carro
+  Tab .......... placar             Esc ........ pausar
+No ar, W e S inclinam o carro e o turbo empurra para onde o nariz
+aponta. No celular aparecem joystick e botões na tela.
+
+
+6.8) ESTÚDIO LIVE (O PROGRAMA DE TRANSMISSÃO)
+---------------------------------------------
+Baixe o Estúdio Live no site BaixaTudo, abra pela área de trabalho e
+clique em Iniciar transmissão. Você não escolhe jogo: ele transmite a
+sua tela.
+- Sem jogo aberto, a live é "Só conversando".
+- Abriu um jogo? Ele identifica sozinho e a categoria muda. Fechou,
+  volta a ser conversa.
+- Cenas: "Tela + câmera", "Só a câmera" e "Volto já". Vai sair do
+  PC? Use "Volto já" para o público não despencar.
+- Dá para mutar o microfone e esconder a câmera (o chat reclama).
+- O StreamHub é um site no Navegador: lá você assiste às lives de
+  todos os servidores e vê o seu canal, o ranking e as conquistas.
+
+
+6.9) MAIS HARDWARE
+------------------
+A TechMania ganhou mais de 90 produtos: a plataforma LGA1200, mais
+processadores e placas de vídeo (de GT 1030 até a Titã RTZ Extreme),
+a linha Intex Arko e os Threadrunner para workstation (soquete sTR5,
+com placa-mãe própria). Também tem mais memórias, fontes, discos,
+coolers, gabinetes, monitores e periféricos, e rigs e ASICs novos.
+Terceira leva: mais 10 a 11 de cada peça (processadores do Athlom 3000G ao
+Ryzer 7 7700, placas de vídeo da Arko A380 às RTZ 6070, 6080 e 6090, placas-mãe
+de entrada e topo, coolers até 480 mm, memórias de 2666 a 7200 MHz, fontes de
+250 a 1500 W com selo, discos de 128 GB a 16 TB e 11 gabinetes) e 3 periféricos.
+Cada peça mostra o que muda: núcleos, memória de vídeo, MHz, limite da
+placa-mãe, gerações de DLSZ/FSZ e quanto a fonte economiza de luz.
+
+
+6.10) DESEMPENHO NOS JOGOS
+--------------------------
+Os jogos abrem em janela, que dá para mover, redimensionar e maximizar.
+No Ferro-Velho, clique em Jogar para prender o mouse; o Esc solta.
+O FPS aparece no canto da janela e sai das suas peças de verdade:
+- Placa de vídeo: é o que mais pesa. Sofre com monitor de resolução
+  alta: um 4K numa placa fraca derruba tudo.
+- Processador: se for fraco, trocar só a placa de vídeo não adianta.
+- Memória de vídeo: cada jogo ocupa uma quantia, que cresce com os
+  gráficos e a resolução. Se faltar, o FPS despenca e o jogo engasga.
+- Núcleos: os jogos pesados usam 6 ou 8. Processador com menos rende menos.
+- Memória: pouca RAM faz o jogo engasgar de vez em quando. A velocidade
+  (MHz) ajuda o processador, dois pentes iguais rendem mais (dual
+  channel) e pentes diferentes rodam todos na velocidade do mais lento.
+- Placa-mãe: as de entrada (A320, A520, H310, H510...) limitam a
+  velocidade da memória e seguram processador que gasta mais de 95 W.
+  As topo de linha (X570, Z790...) dão um pouco mais de fôlego.
+- Gabinete: quanto mais o PC gasta, mais ventilação ele pede. Gabinete
+  abafado tira FPS.
+- Fonte: trabalhando acima de 92% da potência, o PC perde um pouco. As de
+  selo (Bronze, Gold, Platinum, Titanium) gastam menos luz na conta.
+- Disco: um HD demora bem mais para abrir o jogo que um SSD NVMe, e nos
+  jogos grandes faz o cenário engasgar.
+- Live: transmitir pesa no processador. Placa de vídeo com codificador
+  (RTZ, Arko, RZ 6000 em diante) ou placa de captura tiram esse peso.
+- Monitor: o FPS que você vê não passa dos Hertz dele.
+A página Gráficos mostra o FPS, os piores momentos, quanto a placa e o
+processador aguentam, a memória de vídeo usada e por que o jogo engasga.
+O app Este Computador, em Desempenho, mostra núcleos, memória de vídeo,
+velocidade da memória e o que está atrapalhando o PC.
+No menu do jogo você escolhe os gráficos (Baixo, Médio, Alto ou Ultra)
+e já vê quantos FPS o seu PC tira em cada um. O contador mostra o FPS do
+PC do jogo; o seu PC e o seu monitor de verdade também limitam o que
+aparece na tela.
+
+
+6.11) AFILIADO E PARCEIRO
+-------------------------
+Afiliado (50 seguidores): libera inscrições e anúncios, recebendo metade.
+Parceiro: 5.000 seguidores, 200 inscritos e 200 horas de live, tudo ao
+mesmo tempo. Aí anúncios e inscrições pagam inteiros.
+As 200 horas são no relógio do jogo: com o padrão do servidor, dão
+3 horas e 20 minutos reais de live. O que mais demora são os inscritos.
+Os valores podem ser mudados no painel do administrador.
+
+
+6.12) AS LOJAS DA CIDADE
+------------------------
+Todas foram refeitas por dentro e por fora, cada uma com o seu tema:
+produtos nas prateleiras, placas, vitrines, móveis e carros de verdade.
+Para ser atendido, chegue perto do balcão (ou do caixa, no BomPreço) e
+aperte E.
+
+
+6.13) TIRO CERTO (FPS ONLINE)
+-----------------------------
+Dois times, de 1 a 5 jogadores cada, em partidas de 5 minutos. Quem fizer
+mais abates vence. Quem morre volta em 5 segundos. Se empatar, vem uma
+prorrogação de 1 minuto em que o próximo abate decide.
+  W A S D ...... andar            Mouse ...... mirar
+  Botão esq. ... atirar           Botão dir. . mira
+  Shift ........ correr           Espaço ..... pular
+  C ............ agachar          R .......... recarregar
+  Q ............ trocar de arma   Tab ........ placar
+  1, 2 e 3 ..... morto: escolhe a arma da próxima vida
+  Esc .......... menu (online a partida não para)
+Correr e pular gastam fôlego. Se ele acabar, você fica mais lento até
+recuperar um pouco. A vida volta sozinha depois de 6 segundos sem levar tiro.
+Armas: Vespa (submetralhadora), Onça (fuzil), Gavião (precisão, com
+luneta) e Cobra (pistola, todo mundo carrega).
+Mapas: Cruzamento (centro, fim de tarde), Viaduto (pista elevada e galpões,
+à noite) e Ladeira (vielas e lajes coloridas, de manhã).
+Sequências: DOUBLE KILL, TRIPLE KILL, QUADRA KILL e ACE (matar o time
+inimigo inteiro numa sequência, ou 5 abates). No fim sai o MVP da partida,
+quem fez mais pontos: abate 100, na cabeça +25, assistência 50, e bônus
+pelas sequências.
+Salas: crie públicas (aparecem na lista) ou privadas (entra com o código).
+Com bots, eles completam os times; sem bots, cada time precisa de pelo
+menos 1 jogador. Para treinar, use "Jogar agora contra bots".
+Ranqueada: entre na fila e o servidor junta quem estiver esperando, sem
+bots, equilibrando os times. A partir de 2 pessoas já começa. Divisões:
+Bronze, Prata, Ouro, Platina, Diamante e Lenda. Sair no meio perde pontos.
+Campeonato: só o administrador marca, em Painel -> Campeonato, escolhendo
+o nome, o dia e o horário, o tamanho dos times e o prêmio. Os jogadores se
+inscrevem na aba Campeonato do jogo. No horário, o servidor monta os times
+pelos pontos da ranqueada e faz um mata-mata sem empate. Cada um é avisado
+45 segundos antes da sua partida e precisa estar no PC; time sem ninguém
+perde por W.O. O prêmio é dividido entre os campeões.
+
+
+6.14) SERVIDORES
+----------------
+Cada servidor é uma cidade com até 20 pessoas, 20 lotes e chat próprio.
+- Ao entrar, você vai para o servidor em que estava, se ainda houver
+  vaga. Senão, vai para o primeiro com vaga. Um servidor novo só abre
+  quando não existe nenhum ou todos estão cheios, e fecha quando fica vazio.
+- É só de cada servidor: quem você vê na rua, as casas, os carros e o chat.
+- Vale entre todos: X1 do Golaço e do Craque 26, Tiro Certo (salas, ranqueada e
+  campeonato), assistir lives, doações, inscrições, raid, PIX, ranking,
+  preço da StreamCoin e o dia e a hora.
+- Sua casa acompanha você: em outro servidor o lote pode mudar, mas os
+  móveis e os carros vão junto.
+- Só dá para visitar a casa de quem está online no seu servidor.
+- Para trocar: menu de pausa ou celular -> Servidores. A lista mostra quem
+  está em cada um, e dá para entrar em qualquer um que tenha vaga. Antes,
+  saia do veículo, encerre a live e desligue o PC.
+- O administrador vê tudo em Painel -> Servidores e casas, e pode falar
+  no chat de um servidor ou de todos.
+
+
+6.15) CASA E VEÍCULOS
+---------------------
+- Garagem (Casa Grande e Mansão): o portão abre sozinho quando você chega
+  de carro e fecha quando você vai embora. A pé, use E no portão ou no
+  interruptor da parede. Com a casa trancada, só o dono abre.
+- As portas de dentro da casa abrem sozinhas quando alguém chega perto.
+- Telhados são sólidos: dá para ficar em cima e ninguém atravessa.
+- Quem dirige aparece dentro do carro ou em cima da moto, para todo mundo.
+
+
+6.16) CRAQUE 26 (FUTEBOL 11 CONTRA 11)
+--------------------------------------
+Futebol em estádio lotado, com câmera de TV e replay do gol. Você controla
+um jogador por vez, e os outros 10 jogam sozinhos. Baixe pelo Vapor, escolha
+o time e a duração (4, 6 ou 10 minutos).
+- Contra o bot: níveis Amador, Profissional e Lenda.
+- X1 online: clique em "X1 online" e desafie quem estiver online, em qualquer
+  servidor. Cada um joga com o seu time. A pessoa precisa estar no PC para
+  aceitar. Online não dá para pausar, e quem sair perde por W.O.
+  W A S D ... andar                Shift ... correr
+  J ......... passe (toque rápido) ou lançamento (segure)
+  K ......... chute (segure para dar força; forte demais vai por cima)
+  Sem a bola: J troca de jogador e K dá carrinho (por trás pode ser falta).
+  Chute: W ou S junto com o K mira um canto do gol.
+  Na hora do passe, WASD escolhe para quem vai a bola.
+  Tab ....... estatísticas         Esc ..... pausar
+Tem lateral, escanteio, tiro de meta, falta com barreira, pênalti e
+impedimento. Você sempre ataca para a direita da tela. No celular aparecem
+joystick e botões: ⚽ passa, CHUTE chuta e 🏃 liga a corrida.
+O jogo ocupa 24 GB e pede 8 GB de RAM: o PC inicial não roda.
+
+
+6.17) PISTA QUENTE, FORTIM E ÚLTIMA SAÍDA
+-----------------------------------------
+Os três dão para jogar sozinho ou em salas, públicas ou privadas, com gente
+de qualquer servidor.
+Pista Quente: corrida em 3 circuitos, até 8 carros. Shift derrapa e carrega
+o turbo, Espaço solta o turbo, C troca a câmera e R volta para a pista.
+Fortim: de dia, corte árvores e quebre pedras (1, machado) e levante muros,
+portões e torres (3 a 6). À noite, as hordas vêm atrás da fogueira. A besta
+(2) atira de longe, e as torres atiram sozinhas. O jogo salva a cada manhã.
+Última Saída: ache 3 fusíveis, ligue 2 geradores (segure E) e corra para a
+porta oeste. Correr faz barulho, F liga a lanterna, C agacha, E entra no
+armário e Tab abre o mapa. Em grupo, dá para reanimar quem caiu.
+
+
+6.18) OS CINCO JOGOS NOVOS
+--------------------------
+Todos dão para jogar sozinho (com ou sem bots) ou em salas públicas e
+privadas com gente de qualquer servidor, e todos aparecem na live.
+Nas corridas (Pista Quente, Tropeço e Neve Solta) a partida acaba assim que
+todos os jogadores chegam: bot que ainda não chegou fica atrás de quem chegou.
+Os bots pilotam de verdade: na Pista Quente fazem a curva por dentro, freiam na
+hora certa e usam o turbo nas retas; no Tropeço esperam a marreta passar e pulam
+as barras; no Neve Solta descem com a mesma física do jogador e giram nas rampas.
+No nível Difícil eles andam quase no limite.
+Maré Mansa (pescaria, até 6): segure o clique para pegar força e solte para
+  lançar; A/D miram. Quando o peixe morder, clique na hora. Na briga, segure
+  para recolher e solte quando ele puxar, senão a linha estoura. Ganha quem
+  somar mais quilos. Os peixes grandes ficam no meio do lago.
+Tropeço (corrida de obstáculos, até 10): WASD corre, mouse gira a câmera,
+  Espaço pula. Cada corrida sorteia 6 trechos (varredoras, ilhas, marretas,
+  piso falso, esteiras, avalanche, discos). Caiu, volta do último ponto.
+Casco Duro (tanques, 2x2 a 4x4): W/S anda, A/D vira o casco, mouse gira a
+  torre, clique atira (recarrega em 2,6 s), botão direito aproxima. Ficar no
+  ponto do meio dá 1 ponto por segundo e cada tanque destruído vale 4: ganha
+  quem fizer 250. Tiro por trás tira metade da blindagem.
+Neve Solta (snowboard, até 6): A/D viram, W agacha e acelera, S freia. Passe
+  entre as bandeiras (cada portão perdido soma 3 s). Nas rampas, gire no ar
+  com A/D e aterrisse reto para ganhar velocidade. Três montanhas, uma delas
+  de noite, e cada uma guarda o seu recorde.
+Órbita Zero (naves, todos contra todos, até 6): o mouse guia, clique ou
+  Espaço atira, W/S muda a potência, A/D gira no próprio eixo, Shift dá
+  impulso. O escudo volta sozinho depois de 3 s sem levar tiro. Mire no
+  losango à frente de cada nave, e não atire sem parar: o laser esquenta.
+
+
+7) DICAS RÁPIDAS
+----------------
+- Comece baixando o Estúdio Live: E no computador -> Navegador -> BaixaTudo.
+- Com 50 seguidores você vira afiliado e libera inscrições e anúncios (item 6.11).
+- Aceite consertos de PC no app "Serviços PC": no começo é a sua principal renda.
+- Webcam, microfone, internet melhor e decoração aumentam a qualidade da live.
+- Periféricos (monitor, teclado, mouse, câmera, microfone, luzes,
+  placa de captura e roteador) precisam ficar perto do gabinete do PC.
+- Pague as contas (ou deixe o débito automático ligado), senão
+  cortam a luz e a internet.
+- Coma, beba, durma e tome banho!
+
+
+8) SE ALGO DER ERRADO
+---------------------
+- "A porta 3000 já está em uso": já tem um servidor aberto, ou mude
+  a porta no config.json.
+- Jogo lento: no menu (Esc) -> Configurações. A cidade já começa no gráfico
+  Leve, e os jogos do PC têm gráficos próprios, no menu de cada um. A
+  resolução automática baixa um pouco a nitidez do 3D para segurar o FPS.
+  Para aliviar mais, desligue as sombras ou baixe o limite de FPS. Com placa
+  forte, escolha Cidade: Completa (vale ao recarregar a página). Confira se
+  o navegador está com a aceleração de hardware ligada.
+- Uso da placa de vídeo alto: é normal perto de 100% enquanto o jogo tenta
+  manter o limite de FPS. Com o limite em 45 ou 30, ela trabalha bem menos.
+- Amigo não conecta: confira o Firewall do Windows e se ele está
+  usando o endereço certo (com :3000 no final).
+- Esqueceu a senha do painel: abra o config.json no Bloco de
+  Notas e veja (ou troque) o campo "senhaAdmin".
+
+
+9) PAINEL DO ADMINISTRADOR (só para o dono do servidor)
+--------------------------------------------------------
+Abra no navegador:  http://localhost:3000/admin
+(pelo celular ou pelo túnel também funciona: é o mesmo endereço
+do jogo com /admin no final). A senha aparece na janela preta do
+servidor e fica no config.json (campo "senhaAdmin").
+
+O que dá para fazer:
+- Visão geral: quem está online, lives, dinheiro da cidade,
+  memória, salvamento, endereços para os amigos.
+- Jogadores: buscar, criar conta, ver tudo de cada um e editar:
+  dinheiro, seguidores, inscritos, parceiro, StreamCoin, contas
+  do banco, empréstimo, itens da mochila, jogos, veículos, casa
+  (tipo, cor, piso, porta, lote), necessidades, conquistas,
+  plano de internet, teletransportar, encerrar live, mensagem
+  privada, expulsar, silenciar, banir (e o IP), trocar nome e
+  senha, resetar o progresso e EXCLUIR a conta.
+  Também tem ações para todos: dinheiro, item, encher
+  necessidades e desconectar todo mundo.
+- Casas, Veículos e Lives: ver e controlar tudo (guinchar,
+  remover, mandar espectadores, falar no chat da live...).
+- Economia e preços: mudar o preço de QUALQUER produto, tirar
+  itens da loja, preços dos jogos, carros, casas, internet,
+  patrocínios, prêmios das conquistas, todas as regras (taxa de
+  entrega, mochila, juros...) e multiplicadores (seguidores,
+  doações, anúncios, contas, fome...). Vale na hora para todos.
+  Dá para reajustar tudo em % e voltar ao original.
+- Mundo: mudar o horário, pular o dia, congelar o tempo, duração
+  do dia, jogos em alta/baixa e o preço da StreamCoin.
+- Chat e moderação: avisos para todos (faixa na tela), falar
+  como ADMIN, histórico do chat, limpar o chat, palavras
+  bloqueadas, banidos e bloqueio de IP.
+- Servidor: REINICIAR (agora ou com contagem regressiva para os
+  jogadores), desligar, modo manutenção, fechar cadastro,
+  configurações, trocar a senha do painel, salvar, backups
+  (criar, baixar, restaurar, apagar), baixar/carregar o mundo, e
+  a zona de perigo: resetar todos, EXCLUIR TODOS os jogadores e
+  resetar o mundo inteiro.
+- Registros: o console do servidor e tudo o que foi feito no
+  painel (auditoria).
+
+Para o botão Reiniciar funcionar, ligue o servidor pelo
+INICIAR-SERVIDOR.bat: ele religa o servidor sozinho, e os
+jogadores voltam para o jogo automaticamente.
+Antes de excluir, resetar ou restaurar, o painel faz um backup.
+Se o jogo estiver aberto na internet, troque a senha do painel
+por uma só sua (Servidor -> Senha do painel).

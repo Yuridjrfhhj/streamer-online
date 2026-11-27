@@ -1,0 +1,312 @@
+/* Menus dos jogos. A estrutura é uma só (.gm); cada jogo muda a disposição e o visual por [data-g]. */
+.gw-over.gm-on { display: block; padding: 0; background: none; text-align: left; overflow: hidden; }
+.gm { position: absolute; inset: 0; display: grid; gap: 1.2cqw; padding: 2.4cqw 3cqw; color: #f2eee8; font-family: 'Segoe UI', sans-serif; font-size: clamp(11px, 1.5cqw, 16px); overflow: hidden; grid-template: auto minmax(0, 1fr) auto / minmax(190px, 26cqw) minmax(0, 1fr); grid-template-areas: 'top top' 'nav main' 'foot foot'; }
+.gm::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.gm-top { grid-area: top; display: flex; align-items: baseline; gap: 1.6cqw; min-width: 0; }
+.gm-logo { font-size: clamp(22px, 5.4cqw, 62px); font-weight: 900; line-height: 1; letter-spacing: .02em; white-space: nowrap; }
+.gm-tag { font-size: 1em; opacity: .8; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm-user { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; font-size: .92em; font-weight: 600; white-space: nowrap; }
+.gm-user i { font-style: normal; opacity: .75; font-weight: 500; }
+.gm-nav { grid-area: nav; display: flex; flex-direction: column; gap: .5cqw; justify-content: safe flex-end; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.gm-i { display: block; width: 100%; padding: .8cqw 1.2cqw; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.gm-i b { display: block; font-size: 1.16em; font-weight: 700; }
+.gm-i small { display: block; font-size: .8em; opacity: .72; line-height: 1.25; }
+.gm-i:disabled { opacity: .45; cursor: default; }
+.gm-main { grid-area: main; min-width: 0; min-height: 0; overflow-y: auto; scrollbar-width: thin; align-self: end; max-height: 100%; }
+.gm-foot { grid-area: foot; min-height: 1em; font-size: .86em; opacity: .75; }
+.gm-panel { padding: 1.4cqw 1.8cqw; background: rgba(8, 8, 10, .72); }
+.gm-panel h3, .gm-h { margin: 0 0 .9cqw; font-size: 1.3em; font-weight: 800; }
+.gm-row { display: grid; grid-template-columns: minmax(84px, 9em) minmax(0, 1fr); gap: .5cqw 1cqw; align-items: center; margin-bottom: .8cqw; }
+.gm-row label { font-size: .88em; opacity: .75; }
+.gm-chips { display: flex; flex-wrap: wrap; gap: .4cqw; }
+.gm-chip { padding: .35em .85em; border: 1px solid rgba(255, 255, 255, .28); background: rgba(0, 0, 0, .3); color: inherit; font: inherit; font-size: .9em; font-weight: 600; cursor: pointer; }
+.gm-chip.big { display: flex; flex-direction: column; align-items: center; min-width: 6em; }
+.gm-chip small { font-size: .8em; font-weight: 700; }
+.gm-chip.on small { color: inherit !important; }
+.gm-chip:hover:not(:disabled) { background: rgba(255, 255, 255, .14); }
+.gm-chip.on { background: var(--gm, #fff); border-color: var(--gm, #fff); color: var(--gm-ink, #101010); }
+.gm-chip:disabled { opacity: .38; cursor: not-allowed; }
+.gm-note { font-size: .85em; opacity: .72; margin-top: .4cqw; }
+.gm-fps { display: flex; align-items: center; gap: .6em; margin-bottom: .7cqw; }
+.gm-gfx { position: relative; }
+.gm-fps b { font-size: 2.4em; line-height: 1; font-weight: 900; }
+.gm-fps span { display: flex; flex-direction: column; font-weight: 700; }
+.gm-fps small { font-size: .75em; font-weight: 500; opacity: .75; }
+.gm-fps .gm-stats { display: flex; flex-flow: row wrap; gap: .3em 1.3em; margin-left: auto; font-weight: 500; }
+.gm-stats span { display: flex; flex-direction: column; font-size: .82em; }
+.gm-stats b { font-size: 1.05em; line-height: 1.2; font-weight: 800; }
+.gm-stats .bad b { color: #ffab40; }
+.gm-keygrid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .35em .9em; align-items: center; }
+.gm-keygrid kbd { justify-self: start; padding: .1em .55em; border: 1px solid rgba(255, 255, 255, .35); border-bottom-width: 2px; border-radius: 3px; font: 700 .86em 'Segoe UI', sans-serif; white-space: nowrap; }
+.gm-list { display: flex; flex-direction: column; gap: .35cqw; }
+.gm-li { display: flex; align-items: center; gap: .8em; padding: .55em .8em; background: rgba(255, 255, 255, .07); }
+.gm-li .grow { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: .1em .7em; align-items: baseline; }
+.gm-li small { font-size: .82em; opacity: .7; }
+.gm-li.me { outline: 1px solid var(--gm, #fff); }
+.gm-input { flex: 1; min-width: 0; padding: .45em .7em; border: 1px solid rgba(255, 255, 255, .28); background: rgba(0, 0, 0, .4); color: inherit; font: inherit; }
+.gm-inline { display: flex; gap: .5em; align-items: center; }
+.gm-big { font-size: 2em; font-weight: 900; line-height: 1.1; }
+.gm-stat { display: flex; flex-wrap: wrap; gap: .4em 1.6em; font-size: .92em; }
+.gm-stat b { font-size: 1.3em; display: block; }
+.gm .btn { font-size: .92em; }
+.gm .gw-list { width: 100%; max-height: none; }
+.gm-loading { grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: 'top top' 'foot foot'; }
+.gm-loading .gm-top { align-self: end; }
+.gm-loading .gw-load { width: 100%; margin: 0 0 .5em; }
+.gm-loading.gm { background: #050506; }
+
+/* ---------------------------------------------------- Ferro-Velho: chapa, ferrugem e tinta de estêncil */
+[data-g='ferrovelho'] .gm { --gm: #ffb347; --gm-ink: #1a0f06; font-family: 'Impact', 'Arial Narrow', 'Segoe UI', sans-serif; letter-spacing: .03em; }
+[data-g='ferrovelho'] .gm::before { background: linear-gradient(90deg, rgba(16, 10, 6, .94) 0, rgba(16, 10, 6, .6) 34%, transparent 62%), linear-gradient(0deg, rgba(0, 0, 0, .55), transparent 30%); }
+[data-g='ferrovelho'] .gm::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1.1cqw; background: repeating-linear-gradient(-45deg, #e8a21c 0 2.2cqw, #17120c 2.2cqw 4.4cqw); }
+[data-g='ferrovelho'] .gm-logo { color: #e9e2d6; text-transform: uppercase; text-shadow: 3px 3px 0 #7a2f0c; }
+[data-g='ferrovelho'] .gm-tag { color: #e8a21c; font-family: 'Segoe UI', sans-serif; }
+[data-g='ferrovelho'] .gm-nav { justify-content: safe center; gap: .55cqw; }
+[data-g='ferrovelho'] .gm-i { position: relative; padding: .7cqw 1.2cqw .7cqw 2cqw; background: linear-gradient(180deg, #4a3f35, #2d251e); border-left: .5cqw solid #6d5a48; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, calc(100% - .9cqw) 100%, 0 100%); }
+[data-g='ferrovelho'] .gm-i small { font-family: 'Segoe UI', sans-serif; text-transform: none; letter-spacing: 0; }
+[data-g='ferrovelho'] .gm-i:hover { background: linear-gradient(180deg, #7d4a1c, #54300f); border-left-color: #e8a21c; }
+[data-g='ferrovelho'] .gm-i.pri { background: linear-gradient(180deg, #e8a21c, #b56c0e); color: #160d05; border-left-color: #fff0c8; }
+[data-g='ferrovelho'] .gm-i.low b { font-size: 1em; }
+[data-g='ferrovelho'] .gm-i.sec b, [data-g='ferrovelho'] .gm-i.low b { font-family: 'Segoe UI', sans-serif; font-weight: 800; letter-spacing: .04em; }
+[data-g='ferrovelho'] .gm-panel { background: rgba(22, 16, 11, .88); border-top: 3px solid #e8a21c; font-family: 'Segoe UI', sans-serif; letter-spacing: 0; }
+
+/* ---------------------------------------------------- Golaço Turbo: fliperama, itálico e neon verde */
+[data-g='golaco'] .gm { --gm: #54ff9f; --gm-ink: #04210f; grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); grid-template-areas: 'top' 'main' 'nav' 'foot'; }
+[data-g='golaco'] .gm::before { background: linear-gradient(0deg, rgba(3, 20, 14, .94) 0, rgba(3, 20, 14, .35) 42%, transparent 62%), linear-gradient(180deg, rgba(3, 12, 20, .78), transparent 26%); }
+[data-g='golaco'] .gm-top { justify-content: center; flex-wrap: wrap; }
+[data-g='golaco'] .gm-logo { font-style: italic; color: #fff; text-shadow: 0 0 1.4cqw #2bff86, .35cqw .35cqw 0 #0d7a42; }
+[data-g='golaco'] .gm-tag { display: none; }
+[data-g='golaco'] .gm-user { position: absolute; right: 3cqw; top: 2.4cqw; }
+[data-g='golaco'] .gm-nav { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: .6cqw; overflow: visible; }
+[data-g='golaco'] .gm-i { width: auto; padding: .8cqw 1.8cqw; background: rgba(8, 40, 28, .88); border: 2px solid #1e9e62; transform: skewX(-12deg); }
+[data-g='golaco'] .gm-i > * { transform: skewX(12deg); }
+[data-g='golaco'] .gm-i small { display: none; }
+[data-g='golaco'] .gm-i:hover { background: #0f6b44; box-shadow: 0 0 1.2cqw #2bff86; }
+[data-g='golaco'] .gm-i.pri { background: linear-gradient(90deg, #2bff86, #b6ff3d); border-color: #eaffc0; color: #04210f; }
+[data-g='golaco'] .gm-i.pri b { font-size: 1.5em; font-weight: 900; font-style: italic; }
+[data-g='golaco'] .gm-main { align-self: end; justify-self: center; width: min(760px, 100%); }
+[data-g='golaco'] .gm-panel { background: rgba(4, 28, 20, .86); border: 1px solid #1e9e62; }
+[data-g='golaco'] .gm-foot { text-align: center; }
+
+/* ---------------------------------------------------- Tiro Certo: tático, trilho lateral e laranja */
+[data-g='tirocerto'] .gm { --gm: #ff7a3c; --gm-ink: #1c0a03; grid-template-columns: minmax(150px, 17cqw) minmax(0, 1fr); padding: 0; gap: 0; }
+[data-g='tirocerto'] .gm::before { background: rgba(10, 12, 15, .82); }
+[data-g='tirocerto'] .gm-top { padding: 1.3cqw 2cqw; background: rgba(0, 0, 0, .55); border-bottom: 2px solid #ff7a3c; align-items: center; }
+[data-g='tirocerto'] .gm-logo { font-size: clamp(18px, 3.2cqw, 38px); letter-spacing: .14em; color: #fff; text-transform: uppercase; }
+[data-g='tirocerto'] .gm-tag { text-transform: uppercase; letter-spacing: .12em; font-size: .78em; color: #ff9d6e; }
+[data-g='tirocerto'] .gm-nav { justify-content: flex-start; gap: 0; background: rgba(0, 0, 0, .42); border-right: 1px solid rgba(255, 255, 255, .1); padding-top: .4cqw; }
+[data-g='tirocerto'] .gm-i { padding: .95cqw 1.5cqw; border-left: .3cqw solid transparent; text-transform: uppercase; letter-spacing: .08em; }
+[data-g='tirocerto'] .gm-i b { font-size: .98em; }
+[data-g='tirocerto'] .gm-i small { display: none; }
+[data-g='tirocerto'] .gm-i:hover { background: rgba(255, 122, 60, .14); }
+[data-g='tirocerto'] .gm-i.on { background: rgba(255, 122, 60, .22); border-left-color: #ff7a3c; color: #ffb48f; }
+[data-g='tirocerto'] .gm-i.pri { background: #ff7a3c; color: #1c0a03; }
+[data-g='tirocerto'] .gm-i.low { opacity: .72; }
+[data-g='tirocerto'] .gm-main { padding: 1.3cqw 1.6cqw; align-self: stretch; }
+[data-g='tirocerto'] .gm-foot { display: none; }
+[data-g='tirocerto'] .tm-body { width: 100%; }
+[data-g='tirocerto'] .gm-panel { background: rgba(0, 0, 0, .5); border-left: 3px solid #ff7a3c; }
+
+/* ---------------------------------------------------- Craque 26: mosaico de cartões, claro e direto */
+[data-g='craque'] .gm { --gm: #15e07d; --gm-ink: #03291a; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr); grid-template-areas: 'top' 'nav' 'foot'; }
+[data-g='craque'] .gm.has-main { grid-template: auto minmax(0, 1fr) auto / minmax(170px, 22cqw) minmax(0, 1fr); grid-template-areas: 'top top' 'nav main' 'foot foot'; }
+[data-g='craque'] .gm::before { background: linear-gradient(115deg, rgba(1, 34, 44, .92), rgba(2, 62, 54, .68) 55%, rgba(16, 92, 62, .4)); }
+[data-g='craque'] .gm-logo { color: #fff; font-weight: 800; letter-spacing: -.02em; }
+[data-g='craque'] .gm-tag { color: #7fffc3; font-weight: 600; }
+[data-g='craque'] .gm-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: .8cqw; align-content: stretch; overflow: visible; }
+[data-g='craque'] .has-main .gm-nav { display: flex; }
+[data-g='craque'] .gm-i { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.1cqw 1.3cqw; border-radius: .6cqw; background: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .03)); border: 1px solid rgba(255, 255, 255, .16); }
+[data-g='craque'] .gm-i:hover { background: linear-gradient(160deg, rgba(21, 224, 125, .5), rgba(21, 224, 125, .12)); transform: translateY(-2px); }
+[data-g='craque'] .gm-i.pri { grid-column: span 2; grid-row: span 2; background: linear-gradient(145deg, #15e07d, #0b8fa6); color: #03291a; }
+[data-g='craque'] .gm-i.pri b { font-size: 2.3em; font-weight: 900; letter-spacing: -.02em; }
+[data-g='craque'] .gm-i.pri small { opacity: .85; font-size: .95em; }
+[data-g='craque'] .gm-i.tall { grid-row: span 2; }
+[data-g='craque'] .gm-i.low { background: rgba(0, 0, 0, .3); }
+[data-g='craque'] .gm-i b { font-size: 1.1em; }
+[data-g='craque'] .gm-swatch { display: inline-block; width: 1.1em; height: 1.1em; margin-right: .4em; border-radius: 2px; vertical-align: -.15em; }
+[data-g='craque'] .gm-panel { background: rgba(1, 26, 30, .85); border-radius: .6cqw; }
+
+/* ---------------------------------------------------- Pista Quente: rua à noite, placas inclinadas */
+[data-g='pistaquente'] .gm { --gm: #ff2f92; --gm-ink: #fff; grid-template-columns: minmax(0, 1fr) minmax(190px, 25cqw); grid-template-areas: 'top top' 'main nav' 'foot foot'; }
+[data-g='pistaquente'] .gm::before { background: linear-gradient(0deg, rgba(10, 6, 24, .72), transparent 30%), linear-gradient(180deg, rgba(10, 6, 24, .7), transparent 22%); }
+[data-g='pistaquente'] .gm-logo { font-style: italic; font-weight: 900; text-transform: uppercase; background: linear-gradient(90deg, #ff2f92, #ffb02e 55%, #3df2ff); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 .7cqw rgba(255, 47, 146, .65)); padding-right: .2em; }
+[data-g='pistaquente'] .gm-tag { color: #3df2ff; font-style: italic; }
+[data-g='pistaquente'] .gm-nav { justify-content: safe center; gap: .55cqw; padding-right: .6cqw; }
+[data-g='pistaquente'] .gm-i { padding: .75cqw 1.6cqw; background: rgba(36, 14, 58, .88); border-right: .45cqw solid #3df2ff; transform: skewX(-10deg); text-align: right; font-style: italic; text-transform: uppercase; }
+[data-g='pistaquente'] .gm-i small { text-transform: none; font-style: normal; }
+[data-g='pistaquente'] .gm-i:hover { background: #ff2f92; border-right-color: #fff; transform: skewX(-10deg) translateX(-.5cqw); }
+[data-g='pistaquente'] .gm-i.pri { background: linear-gradient(90deg, #ff2f92, #ff7a2f); border-right-color: #fff; }
+[data-g='pistaquente'] .gm-i.pri b { font-size: 1.5em; font-weight: 900; }
+[data-g='pistaquente'] .gm-i.low { background: rgba(10, 6, 24, .7); border-right-color: #54468a; }
+[data-g='pistaquente'] .gm-main { align-self: end; max-width: min(620px, 56cqw); }
+[data-g='pistaquente'] .gm-panel { background: rgba(14, 8, 32, .84); border-left: .3cqw solid #ff2f92; transform: none; }
+[data-g='pistaquente'] .pq-bar { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: .4em; align-items: center; font-size: .85em; margin: .15em 0; }
+[data-g='pistaquente'] .pq-bar i { display: block; height: .55em; background: rgba(255, 255, 255, .14); }
+[data-g='pistaquente'] .pq-bar i u { display: block; height: 100%; background: linear-gradient(90deg, #3df2ff, #ff2f92); }
+[data-g='pistaquente'] .pq-swatch { width: 1.8em; height: 1.2em; padding: 0; border: 2px solid transparent; cursor: pointer; }
+[data-g='pistaquente'] .pq-swatch.on { border-color: #fff; }
+
+/* ---------------------------------------------------- Última Saída: escuro, lanterna no mouse e máquina de escrever */
+[data-g='ultimasaida'] .gm { --gm: #d8c9a6; --gm-ink: #140808; font-family: 'Courier New', 'Consolas', monospace; }
+[data-g='ultimasaida'] .gm::before { background: radial-gradient(circle at var(--mx, 52%) var(--my, 46%), rgba(0, 0, 0, .02) 0, rgba(0, 0, 0, .55) 26cqw, rgba(0, 0, 0, .92) 58cqw); }
+[data-g='ultimasaida'] .gm::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .09; background-image: repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 3px); animation: gm-flick 5.3s infinite steps(1); }
+@keyframes gm-flick { 0%, 91%, 94%, 100% { opacity: .08; } 92% { opacity: .3; } 93% { opacity: .02; } }
+[data-g='ultimasaida'] .gm-logo { font-family: 'Times New Roman', Georgia, serif; font-weight: 400; letter-spacing: .3em; text-transform: uppercase; color: #cfc4ae; text-shadow: 0 0 1cqw rgba(179, 32, 42, .75); animation: gm-logo 7s infinite steps(1); }
+@keyframes gm-logo { 0%, 96%, 98%, 100% { opacity: 1; } 97% { opacity: .35; } }
+[data-g='ultimasaida'] .gm-tag { color: #8d7f6b; font-style: italic; }
+[data-g='ultimasaida'] .gm-nav { justify-content: safe center; gap: .1cqw; }
+[data-g='ultimasaida'] .gm-i { padding: .55cqw 0; color: #8e8370; }
+[data-g='ultimasaida'] .gm-i b { font-weight: 400; font-size: 1.08em; }
+[data-g='ultimasaida'] .gm-i b::before { content: '  '; white-space: pre; }
+[data-g='ultimasaida'] .gm-i:hover, [data-g='ultimasaida'] .gm-i.pri { color: #efe4cc; }
+[data-g='ultimasaida'] .gm-i:hover b::before { content: '> '; color: #c0303a; }
+[data-g='ultimasaida'] .gm-i small { padding-left: 1.2em; opacity: .55; }
+[data-g='ultimasaida'] .gm-panel { background: rgba(10, 6, 6, .8); border: 1px solid rgba(216, 201, 166, .2); }
+[data-g='ultimasaida'] .gm-chip { border-radius: 0; }
+[data-g='ultimasaida'] .gm-foot { color: #6f6452; font-style: italic; }
+
+/* ---------------------------------------------------- Fortim: faroeste no entardecer, serifa e só texto */
+[data-g='fortim'] .gm { --gm: #e8cf9c; --gm-ink: #2a1a0a; font-family: Georgia, 'Times New Roman', serif; grid-template: minmax(0, 1fr) auto auto / minmax(190px, 28cqw) minmax(0, 1fr); grid-template-areas: 'nav main' 'top top' 'foot foot'; }
+[data-g='fortim'] .gm::before { background: linear-gradient(90deg, rgba(26, 14, 6, .9), rgba(26, 14, 6, .35) 40%, transparent 62%), linear-gradient(0deg, rgba(20, 10, 4, .92), transparent 34%), linear-gradient(180deg, rgba(0, 0, 0, .95) 0 5%, transparent 5%), linear-gradient(0deg, rgba(0, 0, 0, .95) 0 5%, transparent 5%); }
+[data-g='fortim'] .gm-top { align-items: flex-end; }
+[data-g='fortim'] .gm-logo { font-size: clamp(30px, 7.4cqw, 86px); font-weight: 700; color: #f1e2c2; letter-spacing: .06em; text-shadow: 0 .25cqw 0 #4b2c10, 0 0 1.6cqw rgba(0, 0, 0, .7); font-variant: small-caps; }
+[data-g='fortim'] .gm-tag { color: #d6b98a; font-style: italic; padding-bottom: .5em; }
+[data-g='fortim'] .gm-user { color: #e8cf9c; }
+[data-g='fortim'] .gm-nav { justify-content: center; gap: .15cqw; padding-top: 3cqw; }
+[data-g='fortim'] .gm-i { position: relative; padding: .45cqw 0 .45cqw 1.6cqw; color: #d8c6a4; }
+[data-g='fortim'] .gm-i b { font-weight: 400; font-size: 1.32em; }
+[data-g='fortim'] .gm-i small { font-style: italic; }
+[data-g='fortim'] .gm-i::before { content: '◆'; position: absolute; left: 0; top: .6cqw; font-size: .7em; color: #c9482b; opacity: 0; }
+[data-g='fortim'] .gm-i:hover { color: #fff6e0; }
+[data-g='fortim'] .gm-i:hover::before { opacity: 1; }
+[data-g='fortim'] .gm-i.pri b { font-weight: 700; color: #fff6e0; }
+[data-g='fortim'] .gm-main { align-self: center; padding-top: 3cqw; }
+[data-g='fortim'] .gm-panel { background: linear-gradient(180deg, rgba(232, 207, 156, .94), rgba(214, 184, 134, .94)); color: #2a1a0a; border: 1px solid #6e4a22; box-shadow: 0 .4cqw 1.4cqw rgba(0, 0, 0, .6); }
+[data-g='fortim'] .gm-panel .gm-chip { border-color: #6e4a22; background: rgba(255, 255, 255, .25); }
+[data-g='fortim'] .gm-panel .gm-chip.on { background: #6e3a18; color: #fff3da; }
+[data-g='fortim'] .gm-panel .gm-li { background: rgba(110, 74, 34, .14); }
+[data-g='fortim'] .gm-panel .gm-input { border-color: #6e4a22; background: rgba(255, 255, 255, .4); }
+[data-g='fortim'] .gm-panel kbd { border-color: #6e4a22; }
+
+/* Telas baixas (celular deitado): menos enfeite, tudo alcançável */
+.gw-over:not(.hidden) ~ .gw-touch { display: none; }
+.gm-nav > * { flex-shrink: 0; }
+@media (max-height: 520px) {
+  .gw-over.gm-on .gm { gap: .4em; padding: .5em .9em; }
+  .gw-over.gm-on .gm-logo { font-size: clamp(16px, 3.2cqw, 28px); }
+  .gw-over.gm-on .gm-foot { display: none; }
+  .gw-over.gm-on .gm-i { padding-top: .32em; padding-bottom: .32em; }
+  .gw-over.gm-on .gm-i small { display: none; }
+  .gw-over.gm-on .gm-panel { padding: .5em .8em; }
+}
+
+/* ---------------------------------------------------- Maré Mansa: papel, madeira e manhã no lago */
+[data-g='maremansa'] .gm { --gm: #ffd9a0; --gm-ink: #1d3340; font-family: Georgia, 'Times New Roman', serif; color: #fff6e6; }
+[data-g='maremansa'] .gm::before { background: linear-gradient(90deg, rgba(14, 38, 52, .8) 0, rgba(14, 38, 52, .38) 36%, transparent 62%), linear-gradient(0deg, rgba(14, 38, 52, .6), transparent 34%); }
+[data-g='maremansa'] .gm-logo { font-style: italic; font-weight: 400; letter-spacing: 0; color: #fff3da; text-shadow: 0 .2cqw 1cqw rgba(255, 150, 80, .6); border-bottom: .2cqw solid rgba(255, 217, 160, .75); border-radius: 0 0 60% 40% / 0 0 1cqw 1cqw; padding: 0 .4em .1em 0; }
+[data-g='maremansa'] .gm-tag { font-style: italic; color: #ffd9a0; }
+[data-g='maremansa'] .gm-i { padding: .7cqw 1.2cqw; border-left: .25cqw solid transparent; border-radius: 0 .5cqw .5cqw 0; transition: padding .15s, background .15s; }
+[data-g='maremansa'] .gm-i b { font-weight: 400; font-size: 1.25em; }
+[data-g='maremansa'] .gm-i:hover { background: rgba(255, 243, 218, .14); border-left-color: #ffd9a0; padding-left: 1.8cqw; }
+[data-g='maremansa'] .gm-i.pri { background: rgba(255, 217, 160, .93); color: #1d3340; border-left-color: #fff; }
+[data-g='maremansa'] .gm-i.pri b { font-weight: 700; }
+[data-g='maremansa'] .gm-i.low { opacity: .75; }
+[data-g='maremansa'] .gm-panel { background: rgba(250, 240, 220, .94); color: #23353d; border-radius: .5cqw; box-shadow: 0 .6cqw 2cqw rgba(0, 0, 0, .35); border-top: .5cqw solid #8a6a45; }
+[data-g='maremansa'] .gm-panel .gm-chip { border-color: #8a6a45; background: rgba(255, 255, 255, .5); border-radius: 999px; }
+[data-g='maremansa'] .gm-panel .gm-chip.on { background: #1d5b73; border-color: #1d5b73; color: #fff; }
+[data-g='maremansa'] .gm-panel .gm-li { background: rgba(29, 91, 115, .1); }
+[data-g='maremansa'] .gm-panel.gm-gfx, [data-g='maremansa'] .gm-panel.gm-keys { background: rgba(14, 38, 52, .92); color: #fff6e6; border-top-color: #ffd9a0; }
+[data-g='maremansa'] .gm-gfx .gm-chip { border-color: rgba(255, 255, 255, .3); background: rgba(0, 0, 0, .3); }
+[data-g='maremansa'] .gm-gfx .gm-chip.on { background: #ffd9a0; border-color: #ffd9a0; color: #1d3340; }
+[data-g='maremansa'] .mm-fish { display: grid; grid-template-columns: 1.3em minmax(0, 1fr) auto; gap: .15em .7em; font-size: .84em; align-items: center; margin: .5em 0; }
+[data-g='maremansa'] .mm-fish i { width: 1.3em; height: .5em; border-radius: 50%; display: block; }
+
+/* ---------------------------------------------------- Tropeço: festa, bolhas e letras gordas */
+[data-g='tropeco'] .gm { --gm: #ffd166; --gm-ink: #3d405b; font-family: 'Arial Rounded MT Bold', 'Trebuchet MS', 'Segoe UI', sans-serif; grid-template-columns: minmax(0, 1fr) minmax(200px, 27cqw); grid-template-areas: 'top top' 'main nav' 'foot foot'; }
+[data-g='tropeco'] .gm::before { background: radial-gradient(circle at 12% 18%, rgba(255, 143, 171, .55), transparent 34%), radial-gradient(circle at 88% 82%, rgba(116, 215, 238, .5), transparent 38%), linear-gradient(0deg, rgba(61, 64, 91, .5), transparent 40%); }
+[data-g='tropeco'] .gm-logo { font-weight: 900; color: #fff; letter-spacing: .04em; transform: rotate(-3deg); transform-origin: left bottom; -webkit-text-stroke: .34cqw #3d405b; paint-order: stroke fill; text-shadow: 0 .55cqw 0 #ef476f, 0 .9cqw 0 #3d405b; padding: 0 .2em .2em 0; }
+[data-g='tropeco'] .gm-tag { background: #3d405b; color: #ffd166; padding: .15em .9em; border-radius: 999px; font-weight: 700; transform: rotate(-3deg); }
+[data-g='tropeco'] .gm-nav { justify-content: safe center; gap: .7cqw; }
+[data-g='tropeco'] .gm-i { padding: .75cqw 1.4cqw; background: #fff; color: #3d405b; border-radius: 1.2cqw; border-bottom: .45cqw solid #c9cbe0; text-align: center; transition: transform .12s; }
+[data-g='tropeco'] .gm-i:hover { transform: translateY(-.25cqw) rotate(-1.5deg); background: #9ff0e1; border-bottom-color: #58c9b6; }
+[data-g='tropeco'] .gm-i.pri { background: #ffd166; border-bottom-color: #e09f1f; }
+[data-g='tropeco'] .gm-i.pri b { font-size: 1.7em; font-weight: 900; }
+[data-g='tropeco'] .gm-i.low { background: rgba(255, 255, 255, .75); }
+[data-g='tropeco'] .gm-main { align-self: end; max-width: min(600px, 54cqw); }
+[data-g='tropeco'] .gm-panel { background: rgba(61, 64, 91, .9); border-radius: 1.4cqw; border: .3cqw solid #fff; }
+[data-g='tropeco'] .gm-chip { border-radius: 999px; }
+[data-g='tropeco'] .gm-li { border-radius: .8cqw; }
+[data-g='tropeco'] .tp-kinds { display: flex; flex-wrap: wrap; gap: .35em; margin: .5em 0; }
+[data-g='tropeco'] .tp-kinds span { padding: .15em .7em; border-radius: 999px; font-size: .8em; font-weight: 700; color: #3d405b; background: #ff8fab; }
+[data-g='tropeco'] .tp-kinds span:nth-child(3n+2) { background: #9ff0e1; }
+[data-g='tropeco'] .tp-kinds span:nth-child(3n) { background: #ffd166; }
+[data-g='tropeco'] .gm-foot { color: #3d405b; font-weight: 700; opacity: 1; }
+
+/* ---------------------------------------------------- Casco Duro: pasta de missão, carimbo e fita de aviso */
+[data-g='cascoduro'] .gm { --gm: #e3c887; --gm-ink: #23200f; font-family: 'Courier New', Consolas, monospace; color: #efe6cc; }
+[data-g='cascoduro'] .gm::before { background: linear-gradient(90deg, rgba(28, 26, 12, .93) 0, rgba(28, 26, 12, .7) 30%, transparent 58%), linear-gradient(0deg, rgba(28, 26, 12, .7), transparent 28%); }
+[data-g='cascoduro'] .gm::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: .9cqw; pointer-events: none; background: repeating-linear-gradient(-45deg, #e3b23c 0 1.4cqw, #23200f 1.4cqw 2.8cqw); }
+[data-g='cascoduro'] .gm-logo { font-family: Impact, 'Arial Narrow Bold', 'Arial Black', sans-serif; font-weight: 400; letter-spacing: .12em; color: #e3c887; text-shadow: .25cqw .25cqw 0 #23200f; border: .3cqw solid #e3c887; padding: .08em .35em .02em; transform: rotate(-1.5deg); }
+[data-g='cascoduro'] .gm-tag { text-transform: uppercase; letter-spacing: .2em; font-weight: 700; color: #c9523a; border: .16cqw solid #c9523a; padding: .1em .7em; transform: rotate(-1.5deg); opacity: .95; }
+[data-g='cascoduro'] .gm-nav { gap: .2cqw; }
+[data-g='cascoduro'] .gm-i { padding: .6cqw 1cqw; text-transform: uppercase; letter-spacing: .08em; border-left: .5cqw solid #5a5a2a; background: rgba(60, 58, 28, .55); }
+[data-g='cascoduro'] .gm-i b { font-weight: 700; }
+[data-g='cascoduro'] .gm-i b::before { content: '> '; opacity: .4; }
+[data-g='cascoduro'] .gm-i small { text-transform: none; letter-spacing: 0; padding-left: 1.3em; }
+[data-g='cascoduro'] .gm-i:hover { background: #5a5a2a; border-left-color: #e3c887; }
+[data-g='cascoduro'] .gm-i:hover b::before { opacity: 1; }
+[data-g='cascoduro'] .gm-i.pri { background: #c9523a; border-left-color: #fff; color: #fff; }
+[data-g='cascoduro'] .gm-i.low { background: rgba(30, 28, 14, .6); }
+[data-g='cascoduro'] .gm-panel { position: relative; background: rgba(226, 208, 160, .95); color: #2b2713; border: 1px solid #8a7a45; box-shadow: .5cqw .5cqw 0 rgba(0, 0, 0, .35); margin-top: 1.6cqw; }
+[data-g='cascoduro'] .gm-panel::before { content: 'CONFIDENCIAL'; position: absolute; left: -1px; bottom: 100%; padding: .15em 1em; background: rgba(226, 208, 160, .95); border: 1px solid #8a7a45; border-bottom: 0; font-size: .72em; font-weight: 700; letter-spacing: .25em; color: #c9523a; }
+[data-g='cascoduro'] .gm-panel h3 { text-transform: uppercase; letter-spacing: .12em; border-bottom: 2px solid #2b2713; padding-bottom: .2em; }
+[data-g='cascoduro'] .gm-panel .gm-chip { border-color: #2b2713; background: transparent; border-radius: 0; text-transform: uppercase; }
+[data-g='cascoduro'] .gm-panel .gm-chip.on { background: #2b2713; color: #e3c887; }
+[data-g='cascoduro'] .gm-panel .gm-li { background: rgba(43, 39, 19, .12); }
+[data-g='cascoduro'] .gm-panel.gm-gfx, [data-g='cascoduro'] .gm-panel.gm-keys { background: rgba(28, 26, 12, .94); color: #efe6cc; }
+[data-g='cascoduro'] .gm-panel.gm-gfx::before, [data-g='cascoduro'] .gm-panel.gm-keys::before { content: 'OFICINA'; background: rgba(28, 26, 12, .94); }
+[data-g='cascoduro'] .gm-gfx h3, [data-g='cascoduro'] .gm-keys h3 { border-bottom-color: #e3c887; }
+[data-g='cascoduro'] .gm-gfx .gm-chip { border-color: #8a7a45; }
+[data-g='cascoduro'] .gm-gfx .gm-chip.on { background: #e3c887; color: #23200f; }
+
+/* ---------------------------------------------------- Neve Solta: pôster de estação de esqui */
+[data-g='nevesolta'] .gm { --gm: #ffffff; --gm-ink: #123a63; font-family: 'Segoe UI', 'Futura', sans-serif; }
+[data-g='nevesolta'] .gm::before { background: linear-gradient(105deg, rgba(18, 58, 99, .9) 0, rgba(18, 58, 99, .62) 30%, transparent 56%), linear-gradient(0deg, rgba(18, 58, 99, .55), transparent 30%); }
+[data-g='nevesolta'] .gm-logo { font-style: italic; font-weight: 900; letter-spacing: -.02em; color: #fff; text-transform: uppercase; text-shadow: .35cqw .35cqw 0 #e63946; transform: skewX(-8deg); }
+[data-g='nevesolta'] .gm-tag { text-transform: uppercase; letter-spacing: .35em; font-size: .8em; font-weight: 700; color: #bfe6ff; }
+[data-g='nevesolta'] .gm-i { padding: .7cqw 1.2cqw; text-transform: uppercase; font-style: italic; letter-spacing: .04em; transform: skewX(-8deg); border-left: .35cqw solid transparent; }
+[data-g='nevesolta'] .gm-i small { text-transform: none; font-style: normal; }
+[data-g='nevesolta'] .gm-i:hover { background: rgba(255, 255, 255, .16); border-left-color: #bfe6ff; }
+[data-g='nevesolta'] .gm-i.pri { background: #fff; color: #123a63; border-left-color: #e63946; }
+[data-g='nevesolta'] .gm-i.pri b { font-size: 1.45em; font-weight: 900; }
+[data-g='nevesolta'] .gm-panel { background: rgba(255, 255, 255, .93); color: #123a63; border-top: .45cqw solid #e63946; }
+[data-g='nevesolta'] .gm-panel .gm-chip { border-color: #123a63; background: transparent; }
+[data-g='nevesolta'] .gm-panel .gm-chip.on { background: #123a63; color: #fff; }
+[data-g='nevesolta'] .gm-panel .gm-li { background: rgba(18, 58, 99, .08); }
+[data-g='nevesolta'] .gm-panel.gm-gfx, [data-g='nevesolta'] .gm-panel.gm-keys { background: rgba(18, 58, 99, .92); color: #fff; border-top-color: #bfe6ff; }
+[data-g='nevesolta'] .gm-gfx .gm-chip { border-color: rgba(255, 255, 255, .35); }
+[data-g='nevesolta'] .gm-gfx .gm-chip.on { background: #fff; color: #123a63; }
+[data-g='nevesolta'] .ns-mounts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5em; margin-bottom: .8em; }
+[data-g='nevesolta'] .ns-m { display: flex; flex-direction: column; gap: .2em; padding: .6em; border: 2px solid rgba(18, 58, 99, .25); background: linear-gradient(160deg, #e9f4ff, #fff); color: #123a63; font: inherit; text-align: left; cursor: pointer; }
+[data-g='nevesolta'] .ns-m b { font-size: .95em; }
+[data-g='nevesolta'] .ns-m small { font-size: .74em; opacity: .75; line-height: 1.25; }
+[data-g='nevesolta'] .ns-m i { font-size: .74em; font-style: normal; font-weight: 700; color: #e63946; }
+[data-g='nevesolta'] .ns-m.on { border-color: #123a63; background: linear-gradient(160deg, #123a63, #2a6fb0); color: #fff; }
+[data-g='nevesolta'] .ns-m.on i { color: #ffd166; }
+
+/* ---------------------------------------------------- Órbita Zero: painel de cabine em néon */
+[data-g='orbitazero'] .gm { --gm: #7ff6ff; --gm-ink: #08061c; font-family: 'Bahnschrift', 'Segoe UI', sans-serif; letter-spacing: .03em; grid-template-columns: minmax(0, 1fr) minmax(200px, 26cqw); grid-template-areas: 'top top' 'main nav' 'foot foot'; }
+[data-g='orbitazero'] .gm::before { background: radial-gradient(ellipse at 80% 50%, rgba(8, 6, 28, .82), rgba(8, 6, 28, .35) 60%, transparent), linear-gradient(0deg, rgba(8, 6, 28, .7), transparent 30%); }
+[data-g='orbitazero'] .gm-logo { font-weight: 300; letter-spacing: .32em; color: #e9e4ff; text-shadow: 0 0 1.2cqw rgba(157, 140, 255, .9), 0 0 .3cqw #7ff6ff; }
+[data-g='orbitazero'] .gm-tag { color: #7ff6ff; letter-spacing: .25em; text-transform: uppercase; font-size: .78em; }
+[data-g='orbitazero'] .gm-nav { justify-content: safe center; gap: .45cqw; }
+[data-g='orbitazero'] .gm-i { padding: .7cqw 1.3cqw; border: 1px solid rgba(127, 246, 255, .28); background: rgba(10, 8, 40, .66); clip-path: polygon(0 0, calc(100% - 1.2cqw) 0, 100% 1.2cqw, 100% 100%, 1.2cqw 100%, 0 calc(100% - 1.2cqw)); text-transform: uppercase; letter-spacing: .12em; }
+[data-g='orbitazero'] .gm-i small { text-transform: none; letter-spacing: 0; }
+[data-g='orbitazero'] .gm-i:hover { background: rgba(127, 246, 255, .16); border-color: #7ff6ff; }
+[data-g='orbitazero'] .gm-i.pri { background: linear-gradient(90deg, #7b5cff, #38d9ff); color: #08061c; border-color: transparent; }
+[data-g='orbitazero'] .gm-i.pri b { font-size: 1.4em; font-weight: 800; }
+[data-g='orbitazero'] .gm-main { align-self: center; max-width: min(620px, 56cqw); }
+[data-g='orbitazero'] .gm-panel { background: rgba(10, 8, 40, .82); border: 1px solid rgba(127, 246, 255, .35); box-shadow: 0 0 2cqw rgba(123, 92, 255, .35), inset 0 0 1.5cqw rgba(127, 246, 255, .08); clip-path: polygon(0 0, calc(100% - 2cqw) 0, 100% 2cqw, 100% 100%, 2cqw 100%, 0 calc(100% - 2cqw)); }
+[data-g='orbitazero'] .gm-panel h3 { color: #7ff6ff; text-transform: uppercase; letter-spacing: .15em; font-weight: 600; }
+[data-g='orbitazero'] .gm-chip { border-color: rgba(127, 246, 255, .35); background: rgba(127, 246, 255, .05); }
+[data-g='orbitazero'] .gm-chip.on { background: #7ff6ff; color: #08061c; }
